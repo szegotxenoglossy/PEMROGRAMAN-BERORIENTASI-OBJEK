@@ -1,4 +1,4 @@
-// Superclass untuk semua jenis cookies di toko Kukissze
+// superclass untuk semua jenis cookies di toko kukissze
 public class Cookie {
     protected String nama;
     protected double hargaDasar;
@@ -16,7 +16,7 @@ public class Cookie {
         return hargaDasar;
     }
 
-    // Method yang bisa di-override oleh subclass
+    // method yang bisa di-override oleh subclass
     public double hitungHargaSatuan() {
         return hargaDasar;
     }

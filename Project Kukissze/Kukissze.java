@@ -16,12 +16,12 @@ public class Kukissze {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
-        // b. Call Frames - Simple Variables (tipe data primitif disimpan di Stack Frame main)
+        // b. call frames - simple variables (tipe data primitif disimpan di stack frame main)
         int idTransaksi = 101;
         double harga = 0;
         double totalHarga = 0;
 
-        // c. Call Frames - Reference Variables (referensi di Stack, data asli objek di Heap)
+        // c. call frames - reference variables (referensi di stack, data asli objek di heap)
         String namaPembeli;
         String namaMenu = "";
         String daftarPesanan = "";
@@ -30,15 +30,15 @@ public class Kukissze {
         System.out.print("Masukkan nama pembeli: ");
         namaPembeli = input.nextLine();
 
-        // Input status member (true jika 'y', false jika selain 'y')
+        // input status member (true jika 'y', false jika selain 'y')
         System.out.print("Apakah pembeli memiliki member? (y/n): ");
         String inputMember = input.nextLine();
         boolean statusMember = inputMember.equalsIgnoreCase("y");
 
-        // Membuat objek Pelanggan (disimpan di Heap)
+        // membuat objek pelanggan (disimpan di Heap)
         Pelanggan pembeli = new Pelanggan(namaPembeli, "Jakarta");
 
-        // Membuat objek OrderService (disimpan di Heap)
+        // membuat objek orderservice (disimpan di heap)
         OrderService layanan = new OrderService();
         System.out.println("\nPilih Metode Pengambilan Pesanan:");
         System.out.println("1. Pick Up (Ambil Sendiri di Toko)");
@@ -56,7 +56,7 @@ public class Kukissze {
             layanan.setAlamatDelivery(alamat);
         }
 
-        // Perulangan menu pesanan
+        // perulangan menu pesanan
         do {
             System.out.println("\nMenu Toko Cookies: ");
             System.out.println("1. Original (12.000) [Reguler]");
@@ -66,7 +66,7 @@ public class Kukissze {
             System.out.print("Pilih menu (1-4): ");
             int pilihan = input.nextInt();
 
-            // Reference variable Superclass Cookie untuk menampung objek Subclass (Inheritance)
+            // reference variable superclass cookie untuk menampung objek subclass (inheritance)
             Cookie cookieDipilih = null;
 
             if (pilihan == 1) {
@@ -109,20 +109,20 @@ public class Kukissze {
 
         } while (ulang.equalsIgnoreCase("y"));
 
-        // a. A Typical Calling Sequence (Tingkat 1: main() memanggil prosesTransaksi())
+        // a. a typical calling sequence (tingkat 1: main() memanggil prosestransaksi())
         prosesTransaksi(idTransaksi, totalHarga, statusMember, pembeli, layanan, daftarPesanan, input);
 
         System.out.println("\nProgram selesai. Stack Frame main() dihapus dari memori.");
         input.close();
     }
 
-    // Method Tingkat 2 dalam Calling Sequence
+    // method tingkat 2 dalam calling sequence
     public static void prosesTransaksi(int id, double totalHarga, boolean member, Pelanggan pembeli, OrderService layanan, String daftarPesanan, Scanner input) {
         // Simple variables lokal di dalam Stack Frame prosesTransaksi()
         double diskon = hitungDiskon(totalHarga);
         double totalBayar = totalHarga - diskon;
 
-        // Reference variable lokal (objek Payment disimpan di Heap)
+        // reference variable lokal (objek Payment disimpan di heap)
         Payment pembayaran = new Payment();
         pembayaran.setTotalTagihan(totalBayar);
 
@@ -142,11 +142,11 @@ public class Kukissze {
 
         } while (!pembayaranValid);
 
-        // Melanjutkan Calling Sequence (Tingkat 2 memanggil Tingkat 3: cetakStruk())
+        // melanjutkan calling sequence (tingkat 2 memanggil tingkat 3: cetakstruk())
         cetakStruk(id, totalHarga, diskon, totalBayar, member, pembeli, layanan, pembayaran, daftarPesanan);
     }
 
-    // Method Tingkat 3 dalam Calling Sequence
+    // method tingkat 3 dalam calling sequence
     public static void cetakStruk(int id, double totalHarga, double diskon, double totalBayar, boolean member, Pelanggan p, OrderService layanan, Payment pembayaran, String daftarPesanan) {
         System.out.println("\n==================================================");
         System.out.println("===============    Struk Pesanan    ==============");
@@ -170,7 +170,7 @@ public class Kukissze {
         System.out.println("Terima kasih sudah belanja di Kukissze!");
         System.out.println("==================================================");
 
-        // Visualisasi ringkasan Memory Management yang terjadi selama program berjalan
+        // visualisasi ringkasan memory management yang terjadi selama program berjalan
         System.out.println("\n=== RINGKASAN MEMORY MANAGEMENT JAVA ===");
         System.out.println("1. Calling Sequence : main() -> prosesTransaksi() -> cetakStruk()");
         System.out.println("2. Stack (Primitif) : id=" + id + ", totalBayar=" + totalBayar + ", member=" + member);
@@ -179,7 +179,7 @@ public class Kukissze {
     }
 }
 
-// Class Pendukung 1: Pelanggan
+// class pendukung 1: pelanggan
 class Pelanggan {
     private String nama;
     private String kota;
@@ -198,7 +198,7 @@ class Pelanggan {
     }
 }
 
-// Class Pendukung 2: OrderService
+// class pendukung 2: orderservice
 class OrderService {
     private int tipeLayanan;
     private String lokasiCabang;
@@ -246,7 +246,7 @@ class OrderService {
     }
 }
 
-// Class Pendukung 3: Payment
+// class pendukung 3: payment
 class Payment {
     private double totalTagihan;
     private String metodePembayaran;

@@ -1,6 +1,6 @@
-// File gabungan Subclass (Child Classes) yang mewarisi Superclass Cookie
+// file gabungan subclass (child classes) yang mewarisi superclass cookie
 
-// Child Class 1: RegulerCookie (untuk varian klasik seperti Original & Matcha)
+// child class 1: regulercookie (untuk varian klasik seperti original & matcha)
 class RegulerCookie extends Cookie {
     private String tingkatKemanisan;
 
@@ -19,7 +19,7 @@ class RegulerCookie extends Cookie {
     }
 }
 
-// Child Class 2: PremiumCookie (fitur baru: varian spesial dengan topping tambahan)
+// child class 2: premiumcookie (fitur baru: varian spesial dengan topping tambahan)
 class PremiumCookie extends Cookie {
     private String toppingSpesial;
     private double biayaTopping;
